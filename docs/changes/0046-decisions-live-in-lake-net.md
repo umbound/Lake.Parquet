@@ -11,7 +11,7 @@ depends_on: [0045]
 
 The fork's vision, rules, operations guide, test guide and upstreaming notes (`docs/vision.md`,
 `docs/changes/README.md`, `docs/maintaining.md`, `docs/testing.md`, `docs/changes/upstreaming.md`) move to Lake.NET,
-under [`docs/lake-parquet/`](https://github.com/rtkelly-labs/Lake.NET/blob/main/docs/lake-parquet/README.md), beside a new [decisions](https://github.com/rtkelly-labs/Lake.NET/blob/main/docs/lake-parquet/decisions.md) page. Lake.NET is the project
+under [`docs/lake-parquet/`](https://github.com/umbound/Lake.NET/blob/main/docs/lake-parquet/README.md), beside a new [decisions](https://github.com/umbound/Lake.NET/blob/main/docs/lake-parquet/decisions.md) page. Lake.NET is the project
 the fork exists for, so its decisions are made there, in Lake.NET pull requests, and the fork's code follows them.
 
 What stays here: the code and tooling, `README.md` (attribution, licence, how the package is built), `AGENTS.md`, and
