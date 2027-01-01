@@ -7,7 +7,7 @@ upstream and recorded, in the `Lake.Parquet` namespace. The MIT licence and upst
 ship in this package unchanged.
 
 If you do not need one of the
-[recorded changes](https://github.com/rtkelly-labs/parquet-dotnet/tree/main/docs/changes), use
+[recorded changes](https://github.com/umbound/Lake.Parquet/tree/main/docs/changes), use
 [Parquet.Net](https://www.nuget.org/packages/Parquet.Net), the original.
 
 ## Usage
@@ -26,7 +26,7 @@ await rowGroup.WriteAsync<long>(id, ids);
 ```
 
 Lake.Parquet leaves out the reflection-based `ParquetSerializer`. To map classes to columns, use
-[Parquet.SourceGenerator](https://github.com/rtkelly-labs/Parquet.SourceGenerator), which does it at
+[Parquet.SourceGenerator](https://github.com/umbound/Parquet.SourceGenerator), which does it at
 compile time; to keep using `ParquetSerializer`, stay on Parquet.Net.
 
 The assembly is `Lake.Parquet.dll`, so it can be referenced alongside Parquet.Net.
@@ -36,6 +36,6 @@ Upstream's documentation applies apart from the namespace:
 
 ## Links
 
-- [Fork repository](https://github.com/rtkelly-labs/parquet-dotnet) and its [decisions and vision](https://github.com/rtkelly-labs/Lake.NET/blob/main/docs/lake-parquet/decisions.md)
-- [Changes carried on top of upstream](https://github.com/rtkelly-labs/parquet-dotnet/tree/main/docs/changes)
+- [Fork repository](https://github.com/umbound/Lake.Parquet) and its [decisions and vision](https://github.com/umbound/Lake.NET/blob/main/docs/lake-parquet/decisions.md)
+- [Changes carried on top of upstream](https://github.com/umbound/Lake.Parquet/tree/main/docs/changes)
 - [Upstream: aloneguid/parquet-dotnet](https://github.com/aloneguid/parquet-dotnet)

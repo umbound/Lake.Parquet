@@ -22,7 +22,7 @@ Lake.Parquet unchanged apart from the namespace.
 
 ## What the fork is for
 
-[Lake.NET](https://github.com/rtkelly-labs/Lake.NET) (Apache Iceberg and DuckLake for .NET) needs a
+[Lake.NET](https://github.com/umbound/Lake.NET) (Apache Iceberg and DuckLake for .NET) needs a
 fully managed Parquet library, and upstream Parquet.Net cannot yet write or read what Iceberg requires.
 The changes it carries fall into three groups:
 
@@ -36,7 +36,7 @@ The changes it carries fall into three groups:
 - **Performance**: Zstd decompression without double copies, and byte-array and text values decoded
   into one array per page (reads of string and UUID columns about twice as fast). Found by Lake.NET's
   backend benchmark against ParquetSharp, and next by
-  [Parquet.SourceGenerator](https://github.com/rtkelly-labs/Parquet.SourceGenerator)'s cross-library
+  [Parquet.SourceGenerator](https://github.com/umbound/Parquet.SourceGenerator)'s cross-library
   benchmarks, whose open items (exact decimals on .NET 11, a fast path for nullable columns without
   nulls, page checksums, bounded allocations) are listed in its `UPSTREAM_DEPENDENCY_LIMITATIONS.md`
   and come here as changes once they are made and measured.
@@ -48,8 +48,8 @@ Each change is:
 - **Retired** once upstream has it or an equivalent, whoever raised it there.
 
 The aim is for the list to shrink, not grow. The fork's decisions and process are documented in Lake.NET, under
-[`docs/lake-parquet/`](https://github.com/rtkelly-labs/Lake.NET/tree/main/docs/lake-parquet), starting with its [decisions](https://github.com/rtkelly-labs/Lake.NET/blob/main/docs/lake-parquet/decisions.md);
-this repository carries the code and one record per change. [Lake.NET's `docs/lake-parquet/vision.md`](https://github.com/rtkelly-labs/Lake.NET/blob/main/docs/lake-parquet/vision.md) has the reasoning
+[`docs/lake-parquet/`](https://github.com/umbound/Lake.NET/tree/main/docs/lake-parquet), starting with its [decisions](https://github.com/umbound/Lake.NET/blob/main/docs/lake-parquet/decisions.md);
+this repository carries the code and one record per change. [Lake.NET's `docs/lake-parquet/vision.md`](https://github.com/umbound/Lake.NET/blob/main/docs/lake-parquet/vision.md) has the reasoning
 and the boundaries.
 
 ## Using it
@@ -66,7 +66,7 @@ using Lake.Parquet.Serialization;
 The API is upstream's plus the recorded changes, minus the reflection-based serializer (below). Code
 written against Parquet.Net's reader, writer and schema moves across by changing `Parquet` to
 `Lake.Parquet` in its `using` directives. `Lake.Parquet.Serialization` keeps only the attribute types,
-which [Parquet.SourceGenerator](https://github.com/rtkelly-labs/Parquet.SourceGenerator) recognises. The assembly is `Lake.Parquet.dll`, so
+which [Parquet.SourceGenerator](https://github.com/umbound/Parquet.SourceGenerator) recognises. The assembly is `Lake.Parquet.dll`, so
 both packages can be referenced side by side, for example to compare them.
 
 Versions follow their own semver, starting at 0.1.0. Each release is a tag, `lake-v<version>`, and
@@ -78,7 +78,7 @@ its notes name the upstream commit it is based on.
 
 ```text
 aloneguid/parquet-dotnet master   A - B - C - ... - U          upstream's commits, as upstream wrote them
-rtkelly-labs/parquet-dotnet main                      \- 0001 - 0002 - ... - 0025
+umbound/Lake.Parquet main                      \- 0001 - 0002 - ... - 0025
                                                          packaging   one commit per change
 ```
 
@@ -101,18 +101,18 @@ Every change also exists as a branch `lake/change/NNNN-name`: upstream plus that
 the changes it depends on), rebuilt at every rebaseline. Its diff against upstream is exactly what an
 upstream pull request would contain.
 
-[Lake.NET's `docs/lake-parquet/maintaining.md`](https://github.com/rtkelly-labs/Lake.NET/blob/main/docs/lake-parquet/maintaining.md) is the guide to this structure: every ref and what
+[Lake.NET's `docs/lake-parquet/maintaining.md`](https://github.com/umbound/Lake.NET/blob/main/docs/lake-parquet/maintaining.md) is the guide to this structure: every ref and what
 moves it, how to rebaseline onto upstream, re-basing other branches onto a new stack with one command
 (the `rewire` command of [`eng/lake/Lake.Stack`](eng/lake/Lake.Stack), the C# tool that runs
 the whole process), and resolving a rebase that stops.
-[Lake.NET's `docs/lake-parquet/changes.md`](https://github.com/rtkelly-labs/Lake.NET/blob/main/docs/lake-parquet/changes.md) has the rules for changes and their records.
+[Lake.NET's `docs/lake-parquet/changes.md`](https://github.com/umbound/Lake.NET/blob/main/docs/lake-parquet/changes.md) has the rules for changes and their records.
 
 ## How it is tested
 
 Beyond upstream's suite and each change's own tests, a conformance harness generates random schemas, values and
 writer options and checks every file against parquet-cpp in both directions (what the library writes, and what
 parquet-cpp writes for the library to read), statistics and encryption included; and `lake-stack verify` proves
-each change alone on upstream. [Lake.NET's `docs/lake-parquet/testing.md`](https://github.com/rtkelly-labs/Lake.NET/blob/main/docs/lake-parquet/testing.md) has every layer and how to run it.
+each change alone on upstream. [Lake.NET's `docs/lake-parquet/testing.md`](https://github.com/umbound/Lake.NET/blob/main/docs/lake-parquet/testing.md) has every layer and how to run it.
 
 ## How Lake.Parquet is built
 
@@ -162,7 +162,7 @@ Upstream's `build.yml` stays as upstream wrote it. `lake-ci` is the fork's own r
 ## Contributing
 
 - A new change is a pull request whose squash commit is titled `lake(NNNN): title` and that adds its
-  record `docs/changes/NNNN-name.md` ([format](https://github.com/rtkelly-labs/Lake.NET/blob/main/docs/lake-parquet/changes.md)).
+  record `docs/changes/NNNN-name.md` ([format](https://github.com/umbound/Lake.NET/blob/main/docs/lake-parquet/changes.md)).
 - A fix to an existing change is a pull request titled `fixup! lake(NNNN): title`; the next rebaseline
   folds it into that change's commit.
 - Prefer upstream. If a change is useful to everyone, it belongs in Parquet.Net; the record links the
